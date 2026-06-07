@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Matt\'Rottle</string>
+    <string name="title_activity_main">Matt\'Rottle</string>
+    <string name="package_name">com.mattrozzle.app</string>
+    <string name="custom_url_scheme">com.mattrozzle.app</string>
+</resources>

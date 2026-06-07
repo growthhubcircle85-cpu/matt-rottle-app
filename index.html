@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon-512.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="description" content="Matt'Rottle - Learn Nigerian Languages, AI, Psychology, Cooking, Finance & More with your wise owl companion" />
+    <meta name="theme-color" content="#F59E0B" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Matt'Rottle" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="msapplication-TileColor" content="#F59E0B" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="index, follow" />
+
+    <title>Matt'Rottle - Your Learning Companion</title>
+    <style>
+      body { margin: 0; padding: 0; }
+      #splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        color: white; text-align: center;
+      }
+      #splash h1 { font-size: 28px; margin: 16px 0 8px; font-weight: 800; }
+      #splash p { font-size: 14px; opacity: 0.9; }
+      #splash .owl { font-size: 80px; animation: float 2s ease-in-out infinite; }
+      @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    </style>
+  </head>
+  <body>
+    <div id="splash">
+      <div class="owl">🦉</div>
+      <h1>Matt'Rottle</h1>
+      <p>Your Learning Companion</p>
+    </div>
+    <div id="root"></div>
+    <script>
+      // Remove splash after app loads
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var splash = document.getElementById('splash');
+          if (splash) {
+            splash.style.transition = 'opacity 0.5s ease';
+            splash.style.opacity = '0';
+            setTimeout(function() { splash.remove(); }, 500);
+          }
+        }, 1500);
+      });
+      // Register Service Worker for PWA
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js').catch(function() {});
+        });
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
